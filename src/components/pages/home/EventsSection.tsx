@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 
 export const EventsSection = () => {
   const [events, setEvents] = useState<TEvent[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function fetchEvents() {

@@ -5,12 +5,12 @@ import { NextRequest, NextResponse } from "next/server";
 // Get event by ID
 export async function GET(
   req: NextRequest,
-  context: { params: { id: string } }
+  context: { params: { id: string } },
 ) {
   try {
     const { id } = await context.params;
 
-    const { client, db } = await mongoConnect();
+    const { db } = await mongoConnect();
     const event = await db
       .collection("events")
       .findOne({ _id: new ObjectId(id) });
@@ -33,19 +33,19 @@ export async function GET(
     console.error(error);
     return NextResponse.json(
       { error: "Failed to fetch event" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function PUT(
   req: NextRequest,
-  context: { params: { id: string } }
+  context: { params: { id: string } },
 ) {
   try {
     const { id } = await context.params;
 
-    const { db, client } = await mongoConnect();
+    const { db } = await mongoConnect();
     const data = await req.json();
 
     const result = await db
@@ -63,19 +63,19 @@ export async function PUT(
     console.error(error);
     return NextResponse.json(
       { error: "Failed to update event" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function DELETE(
   req: NextRequest,
-  context: { params: { id: string } }
+  context: { params: { id: string } },
 ) {
   try {
     const { id } = await context.params;
 
-    const { db, client } = await mongoConnect();
+    const { db } = await mongoConnect();
 
     const result = await db
       .collection("events")
@@ -91,7 +91,7 @@ export async function DELETE(
     console.error(error);
     return NextResponse.json(
       { error: "Failed to delete event" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

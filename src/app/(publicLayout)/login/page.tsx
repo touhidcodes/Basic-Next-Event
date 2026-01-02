@@ -106,7 +106,8 @@ export default function LoginPage() {
                   Login with Google
                 </Button>
                 <FieldDescription className="text-center mt-2">
-                  Don't have an account? <Link href="/signup">Sign up</Link>
+                  Don&apos;t have an account?{" "}
+                  <Link href="/signup">Sign up</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>
